@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7f3">
+<title>Um passeio especial para Nara ♡</title>
+<style>
+:root{
+ --rose:#d97986;--rose-dark:#a94f61;--pink:#fff0f1;--cream:#fffaf5;
+ --ink:#493b3d;--muted:#827477;--green:#668b7b;--line:#f0dfe0;
+ --white:#fff;--shadow:0 12px 32px rgba(116,65,75,.09)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#f9dfe1 0%,#fff1e7 55%,#e9f1e9 100%);padding:58px 20px 52px;text-align:center}
+.hero:before,.hero:after{content:"♡";position:absolute;color:#d9798640;font-size:110px;line-height:1}
+.hero:before{left:5%;top:15px;transform:rotate(-18deg)}.hero:after{right:6%;bottom:8px;transform:rotate(15deg)}
+.hero-inner{position:relative;z-index:1;max-width:760px;margin:auto}
+.kicker{font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose-dark);font-weight:750}
+h1{font-family:Georgia,serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:500;line-height:1.08;margin:12px 0;color:#704b53}
+.hero p{max-width:590px;margin:14px auto 0;color:#745f63;font-size:1.05rem}
+.heart{color:var(--rose-dark)}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 55px}
+.intro-note{max-width:850px;margin:0 auto 25px;padding:17px 20px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);text-align:center;color:#725e62}
+.intro-note strong{color:var(--rose-dark)}
+.tools{position:sticky;top:0;z-index:5;background:#fffaf5ed;backdrop-filter:blur(12px);padding:12px 0 14px;margin-bottom:22px;border-bottom:1px solid #f0e5e2}
+.tool-row{display:flex;gap:10px;align-items:center;max-width:1080px;margin:auto}
+.search-wrap{position:relative;flex:1;min-width:0}
+.search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+#search{width:100%;padding:12px 14px 12px 42px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);outline:none}
+#search:focus{border-color:var(--rose);box-shadow:0 0 0 3px #d9798620}
+.fav-toggle{border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px 15px;color:var(--rose-dark);font-weight:700;white-space:nowrap}
+.fav-toggle.active{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 0;scrollbar-width:thin}
+.nav a{flex:0 0 auto;text-decoration:none;color:#775e63;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:.88rem}
+.nav a:hover,.nav a:focus{background:var(--pink);border-color:#e8b9bf}
+.section{margin:34px 0 42px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px}
+.section-title{display:flex;align-items:center;gap:10px}
+.section-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:var(--pink);font-size:1.35rem}
+h2{font-family:Georgia,serif;font-size:clamp(1.55rem,3vw,2rem);font-weight:500;margin:0;color:#704b53}
+.section-sub{color:var(--muted);font-size:.9rem;margin:4px 0 0}
+.section-count{font-size:.82rem;color:var(--muted);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(116,65,75,.13)}
+.photo-placeholder{height:155px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#f5dfe0,#f8eee3)}
+.photo-placeholder:before,.photo-placeholder:after{content:"";position:absolute;border-radius:50%;background:#ffffff45}
+.photo-placeholder:before{width:180px;height:180px;right:-45px;top:-75px}
+.photo-placeholder:after{width:130px;height:130px;left:-30px;bottom:-75px}
+.photo-placeholder .emoji{font-size:3.1rem;z-index:1;filter:drop-shadow(0 4px 5px #79545a22)}
+.card-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.card-category{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;color:var(--green)}
+h3{font-size:1.12rem;margin:5px 0 7px;color:#59464a}
+.desc{font-size:.91rem;color:var(--muted);margin:0 0 15px;flex:1}
+.card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.favorite{border:1px solid #edc6cb;background:#fff7f7;color:var(--rose-dark);border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer}
+.favorite.saved{background:var(--rose-dark);border-color:var(--rose-dark);color:white}
+.map-link{font-size:.87rem;color:var(--green);text-decoration:none;padding:8px 2px}
+.map-link:hover{text-decoration:underline}
+.no-results{background:white;border:1px dashed #e2c5c9;border-radius:16px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
+.hidden-section{display:none}
+.end-note{background:linear-gradient(120deg,#fff0f1,#f1f5ed);border-radius:20px;padding:25px;text-align:center;margin-top:45px}
+.end-note p{margin:5px 0;color:#745f63}
+.end-note .sign{font-family:Georgia,serif;font-size:1.35rem;color:var(--rose-dark)}
+footer{text-align:center;padding:20px;color:#9a898b;font-size:.8rem}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .hero{padding:46px 18px 39px}.hero:before{left:-15px;font-size:80px}.hero:after{right:-12px;font-size:80px}
+ main{padding:20px 14px 40px}.tool-row{gap:7px}.fav-toggle{padding:11px 12px;font-size:.88rem}
+ .grid{grid-template-columns:1fr;gap:13px}.card{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:155px}
+ .photo-placeholder{height:100%;min-height:155px}.photo-placeholder .emoji{font-size:2.4rem}
+ .card-body{padding:12px}.desc{font-size:.86rem;margin-bottom:10px}
+ .section{margin:27px 0 35px}.section-icon{width:39px;height:39px}.section-count{font-size:.75rem}
+ .favorite{padding:8px 10px;font-size:.84rem}.map-link{font-size:.82rem}
+ .intro-note{font-size:.92rem;padding:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="kicker">Um roteiro feito com carinho</div>
+  <h1>Nara, que tal explorar<br>o RN comigo? <span class="heart">♡</span></h1>
+  <p>Separei algumas ideias de lugares legais para conhecer, passear, comer algo gostoso e aproveitar bons momentos. Você escolhe os favoritos e a gente monta nosso roteiro!</p>
+ </div>
+</header>
+<main>
+ <div class="intro-note">Oi, Nara! <strong>Este cantinho é nosso guia de passeios.</strong><br>Veja as sugestões com calma, favorite os lugares que mais gostar e deixe o resto comigo. ♡</div>
+ <div class="tools">
+  <div class="tool-row">
+   <div class="search-wrap"><span>🔎</span><input id="search" type="search" placeholder="Procurar um lugar..." aria-label="Procurar um lugar"></div>
+   <button id="favToggle" class="fav-toggle" aria-pressed="false">♡ Favoritos <span id="favCount">0</span></button>
+  </div>
+  <nav class="nav" aria-label="Ir para uma categoria">
+   <a href="#praias">🏖️ Praias</a><a href="#turismo">📍 Pontos turísticos</a><a href="#gastronomia">☕ Gastronomia</a><a href="#extras">✨ Extras</a>
+  </nav>
+ </div>
+ <div id="sections">
+  <section class="section" id="praias" data-category="Praias">
+   <div class="section-head"><div class="section-title"><div class="section-icon">🏖️</div><div><h2>Praias</h2><p class="section-sub">Sol, mar e paisagens para aproveitar juntinhos.</p></div></div><span class="section-count"></span></div>
+   <div class="grid"></div>
+  </section>
+  <section class="section" id="turismo" data-category="Pontos turísticos">
+   <div class="section-head"><div class="section-title"><div class="section-icon">📍</div><div><h2>Pontos turísticos</h2><p class="section-sub"> lugares especiais para conhecer e explorar.</p></div></div><span class="section-count"></span></div>
+   <div class="grid"></div>
+  </section>
+  <section class="section" id="gastronomia" data-category="Gastronomia">
+   <div class="section-head"><div class="section-title"><div class="section-icon">☕</div><div><h2>Restaurantes e cafés</h2><p class="section-sub">Uma comidinha gostosa também faz parte do passeio.</p></div></div><span class="section-count"></span></div>
+   <div class="grid"></div>
+  </section>
+  <section class="section" id="extras" data-category="Extras">
+   <div class="section-head"><div class="section-title"><div class="section-icon">✨</div><div><h2>Outras ideias</h2><p class="section-sub">Mais opções para deixar o dia especial.</p></div></div><span class="section-count"></span></div>
+   <div class="grid"></div>
+  </section>
+ </div>
+ <div class="end-note"><p>O melhor do passeio não é só o destino...</p><p class="sign">é a companhia. ♡</p></div>
+</main>
+<footer>Feito com carinho para Nara • Roteiro de Natal e região, Rio Grande do Norte</footer>
+<script>
+const locais=[
+ {nome:"Praia de Cotovelo",categoria:"Praias",emoji:"🌊",descricao:"Conhecida pelas falésias imponentes e pelo mar geralmente tranquilo. Um convite para relaxar, conversar e apreciar a paisagem."},
+ {nome:"Ponta Negra",categoria:"Praias",emoji:"🏝️",descricao:"Uma das praias urbanas mais conhecidas de Natal, com a movimentada orla e a vista marcante do Morro do Careca."},
+ {nome:"Praia do Amor (Pipa)",categoria:"Praias",emoji:"💗",descricao:"Em Pipa, encanta pelo visual do alto das falésias e pela formação costeira que lembra um coração. Uma paisagem para guardar na memória."},
+ {nome:"Cajueiro de Pirangi",categoria:"Pontos turísticos",emoji:"🌳",descricao:"Famoso por ser considerado o maior cajueiro do mundo, com uma copa enorme que ocupa uma área impressionante."},
+ {nome:"Parque das Dunas",categoria:"Pontos turísticos",emoji:"🌿",descricao:"Uma grande reserva florestal urbana, ótima para caminhar, fazer trilhas e curtir um pouco de natureza."},
+ {nome:"Forte dos Reis Magos",categoria:"Pontos turísticos",emoji:"🏰",descricao:"Fortaleza histórica em formato de estrela, situada na região do encontro do Rio Potengi com o oceano."},
+ {nome:"Piacere Caffé",categoria:"Gastronomia",emoji:"☕",descricao:"Espaço de café ideal para saborear bebidas especiais e sobremesas finas. Uma boa ideia para uma pausa a dois."},
+ {nome:"Arcos Cafeteria",categoria:"Gastronomia",emoji:"🥐",descricao:"Cafeteria aconchegante com opções variadas de lanches e cafés, perfeita para um encontro tranquilo."},
+ {nome:"Chiquinho Sorveteria",categoria:"Gastronomia",emoji:"🍦",descricao:"Sorveteria conhecida pela variedade de sabores de sorvetes e milk-shakes. Uma parada doce para refrescar o passeio."},
+ {nome:"Verão Mil Sorveteria",categoria:"Gastronomia",emoji:"🍨",descricao:"Opção popular de sorveteria na região para dar uma pausa e se refrescar nos dias ensolarados."},
+ {nome:"Paulos Pizzaria",categoria:"Gastronomia",emoji:"🍕",descricao:"Pizzaria descrita no roteiro como bem frequentada e com ambiente agradável para refeições e bons papos."},
+ {nome:"Condomínio Montreal",categoria:"Extras",emoji:"🏊",descricao:"Opção de lazer mencionada no roteiro, com piscina e quadras esportivas. É importante confirmar as regras de acesso."},
+ {nome:"Natal Shopping",categoria:"Extras",emoji:"🛍️",descricao:"Um dos centros de compras, gastronomia e lazer de Natal. Boa alternativa para passear, comer ou assistir a um filme."},
+ {nome:"Midway Mall",categoria:"Extras",emoji:"🎬",descricao:"Outro dos principais shoppings da cidade, com lojas, alimentação e opções de lazer."}
+];
+const STORAGE="naraRoteiroFavoritos";
+let favoritos=[];try{favoritos=JSON.parse(localStorage.getItem(STORAGE)||"[]")}catch(e){favoritos=[]}
+let apenasFavoritos=false;
+const busca=document.getElementById("search"),toggle=document.getElementById("favToggle");
+function salvar(){localStorage.setItem(STORAGE,JSON.stringify(favoritos))}
+function criarCard(p){
+ const salvo=favoritos.includes(p.nome),card=document.createElement("article");card.className="card";
+ const visual=document.createElement("div");visual.className="photo-placeholder";visual.innerHTML=`<span class="emoji" aria-hidden="true">${p.emoji}</span>`;
+ const body=document.createElement("div");body.className="card-body";
+ const cat=document.createElement("div");cat.className="card-category";cat.textContent=p.categoria;
+ const title=document.createElement("h3");title.textContent=p.nome;
+ const desc=document.createElement("p");desc.className="desc";desc.textContent=p.descricao;
+ const actions=document.createElement("div");actions.className="card-actions";
+ const fav=document.createElement("button");fav.className="favorite"+(salvo?" saved":"");fav.type="button";fav.setAttribute("aria-pressed",String(salvo));fav.textContent=salvo?"♥ Salvo":"♡ Favoritar";
+ fav.addEventListener("click",()=>{favoritos=salvo?favoritos.filter(n=>n!==p.nome):[...favoritos,p.nome];salvar();render()});
+ const map=document.createElement("a");map.className="map-link";map.target="_blank";map.rel="noopener";map.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.nome+" Rio Grande do Norte");map.textContent="Ver no mapa ↗";
+ actions.append(fav,map);body.append(cat,title,desc,actions);card.append(visual,body);return card;
+}
+function render(){
+ let total=0;
+ document.querySelectorAll(".section").forEach(sec=>{
+  const cat=sec.dataset.category,grid=sec.querySelector(".grid");grid.innerHTML="";
+  const lista=locais.filter(p=>p.categoria===cat&&(!apenasFavoritos||favoritos.includes(p.nome))&&(`${p.nome} ${p.descricao}`).toLocaleLowerCase("pt-BR").includes(busca.value.toLocaleLowerCase("pt-BR")));
+  sec.classList.toggle("hidden-section",lista.length===0);
+  sec.querySelector(".section-count").textContent=`${lista.length} ${lista.length===1?"lugar":"lugares"}`;
+  lista.forEach(p=>grid.appendChild(criarCard(p)));total+=lista.length;
+ });
+ document.getElementById("favCount").textContent=favoritos.length;
+ if(total===0){const empty=document.createElement("div");empty.className="no-results";empty.textContent=apenasFavoritos?"Ainda não há favoritos por aqui. Escolha um lugar e toque em ♡ Favoritar!":"Não encontrei esse lugar. Tente outra busca.";document.getElementById("sections").appendChild(empty)}
+ else{document.querySelector(".no-results")?.remove()}
+}
+busca.addEventListener("input",render);
+toggle.addEventListener("click",()=>{apenasFavoritos=!apenasFavoritos;toggle.classList.toggle("active",apenasFavoritos);toggle.setAttribute("aria-pressed",String(apenasFavoritos));toggle.innerHTML=apenasFavoritos?`← Voltar ao roteiro`:`♡ Favoritos <span id="favCount">${favoritos.length}</span>`;render()});
+render();
+</script>
+</body>
+</html>
