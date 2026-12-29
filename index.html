@@ -53,6 +53,7 @@ h2{font-family:Georgia,serif;font-size:clamp(1.55rem,3vw,2rem);font-weight:500;m
 .photo-placeholder:before{width:180px;height:180px;right:-45px;top:-75px}
 .photo-placeholder:after{width:130px;height:130px;left:-30px;bottom:-75px}
 .photo-placeholder .emoji{font-size:3.1rem;z-index:1;filter:drop-shadow(0 4px 5px #79545a22)}
+.photo-placeholder img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2}
 .card-body{padding:16px;display:flex;flex-direction:column;flex:1}
 .card-category{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;color:var(--green)}
 h3{font-size:1.12rem;margin:5px 0 7px;color:#59464a}
@@ -62,24 +63,69 @@ h3{font-size:1.12rem;margin:5px 0 7px;color:#59464a}
 .favorite.saved{background:var(--rose-dark);border-color:var(--rose-dark);color:white}
 .map-link{font-size:.87rem;color:var(--green);text-decoration:none;padding:8px 2px}
 .map-link:hover{text-decoration:underline}
+
+/* Estilos da seção de filmes */
+.movies-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.movie-card{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:150px minmax(0,1fr);transition:transform .18s,box-shadow .18s}
+.movie-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(116,65,75,.13)}
+.movie-poster{position:relative;background:linear-gradient(155deg,#e9c8cc,#d9d4df 55%,#c5d8cf);min-height:225px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center;color:#59464a}
+.movie-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.movie-poster .poster-fallback{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.movie-poster .poster-icon{font-size:2.4rem}
+.movie-poster .poster-title{font-family:Georgia,serif;font-size:.92rem;font-weight:700;line-height:1.25;color:#59464a}
+.movie-date{display:inline-block;background:var(--pink);color:var(--rose-dark);border:1px solid #edc6cb;border-radius:999px;padding:3px 10px;font-size:.76rem;font-weight:700;margin-bottom:8px;width:fit-content}
+.movie-meta{font-size:.82rem;color:#6c5a5e;margin:0 0 8px}
+.movie-meta strong{color:#59464a}
+
 .no-results{background:white;border:1px dashed #e2c5c9;border-radius:16px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}
 .hidden-section{display:none}
 .end-note{background:linear-gradient(120deg,#fff0f1,#f1f5ed);border-radius:20px;padding:25px;text-align:center;margin-top:45px}
 .end-note p{margin:5px 0;color:#745f63}
 .end-note .sign{font-family:Georgia,serif;font-size:1.35rem;color:var(--rose-dark)}
 footer{text-align:center;padding:20px;color:#9a898b;font-size:.8rem}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .movies-grid{grid-template-columns:1fr}
+}
 @media(max-width:600px){
  .hero{padding:46px 18px 39px}.hero:before{left:-15px;font-size:80px}.hero:after{right:-12px;font-size:80px}
  main{padding:20px 14px 40px}.tool-row{gap:7px}.fav-toggle{padding:11px 12px;font-size:.88rem}
  .grid{grid-template-columns:1fr;gap:13px}.card{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:155px}
  .photo-placeholder{height:100%;min-height:155px}.photo-placeholder .emoji{font-size:2.4rem}
  .card-body{padding:12px}.desc{font-size:.86rem;margin-bottom:10px}
+ .movie-card{grid-template-columns:115px minmax(0,1fr)}
+ .movie-poster{min-height:190px;padding:10px}
  .section{margin:27px 0 35px}.section-icon{width:39px;height:39px}.section-count{font-size:.75rem}
  .favorite{padding:8px 10px;font-size:.84rem}.map-link{font-size:.82rem}
  .intro-note{font-size:.92rem;padding:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Mini player de música flutuante */
+.music-player{
+ position:fixed;right:18px;bottom:18px;z-index:20;
+ background:#fffaf5f2;backdrop-filter:blur(10px);
+ border:1px solid var(--line);border-radius:999px;
+ box-shadow:0 10px 28px rgba(116,65,75,.16);
+ padding:8px 12px;display:flex;align-items:center;gap:8px;
+ max-width:calc(100vw - 36px)
+}
+.mp-info{display:flex;flex-direction:column;min-width:95px;max-width:155px;padding-right:4px}
+.mp-title{font-size:.82rem;font-weight:700;color:#59464a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-artist{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-btn{
+ width:34px;height:34px;border-radius:50%;border:1px solid #edc6cb;
+ background:#fff;color:var(--rose-dark);display:grid;place-items:center;
+ cursor:pointer;font-size:.9rem;flex:0 0 auto;transition:transform .15s,background .15s
+}
+.mp-btn:hover{background:var(--pink);transform:scale(1.06)}
+.mp-play{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
+.mp-play:hover{background:#934152}
+@media(max-width:600px){
+ .music-player{right:12px;bottom:12px;padding:7px 10px}
+ .mp-info{max-width:120px}
+}
+
 </style>
 </head>
 <body>
@@ -94,11 +140,15 @@ footer{text-align:center;padding:20px;color:#9a898b;font-size:.8rem}
  <div class="intro-note">Oi, Nara! <strong>Este cantinho é nosso guia de passeios.</strong><br>Veja as sugestões com calma, favorite os lugares que mais gostar e deixe o resto comigo. ♡</div>
  <div class="tools">
   <div class="tool-row">
-   <div class="search-wrap"><span>🔎</span><input id="search" type="search" placeholder="Procurar um lugar..." aria-label="Procurar um lugar"></div>
+   <div class="search-wrap"><span>🔎</span><input id="search" type="search" placeholder="Procurar um lugar ou filme..." aria-label="Procurar um lugar ou filme"></div>
    <button id="favToggle" class="fav-toggle" aria-pressed="false">♡ Favoritos <span id="favCount">0</span></button>
   </div>
   <nav class="nav" aria-label="Ir para uma categoria">
-   <a href="#praias">🏖️ Praias</a><a href="#turismo">📍 Pontos turísticos</a><a href="#gastronomia">☕ Gastronomia</a><a href="#extras">✨ Extras</a>
+   <a href="#praias">🏖️ Praias</a>
+   <a href="#turismo">📍 Pontos turísticos</a>
+   <a href="#gastronomia">☕ Gastronomia</a>
+   <a href="#extras">✨ Extras</a>
+   <a href="#cinema">🎬 Cinema</a>
   </nav>
  </div>
  <div id="sections">
@@ -107,7 +157,7 @@ footer{text-align:center;padding:20px;color:#9a898b;font-size:.8rem}
    <div class="grid"></div>
   </section>
   <section class="section" id="turismo" data-category="Pontos turísticos">
-   <div class="section-head"><div class="section-title"><div class="section-icon">📍</div><div><h2>Pontos turísticos</h2><p class="section-sub"> lugares especiais para conhecer e explorar.</p></div></div><span class="section-count"></span></div>
+   <div class="section-head"><div class="section-title"><div class="section-icon">📍</div><div><h2>Pontos turísticos</h2><p class="section-sub">lugares especiais para conhecer e explorar.</p></div></div><span class="section-count"></span></div>
    <div class="grid"></div>
   </section>
   <section class="section" id="gastronomia" data-category="Gastronomia">
@@ -118,35 +168,202 @@ footer{text-align:center;padding:20px;color:#9a898b;font-size:.8rem}
    <div class="section-head"><div class="section-title"><div class="section-icon">✨</div><div><h2>Outras ideias</h2><p class="section-sub">Mais opções para deixar o dia especial.</p></div></div><span class="section-count"></span></div>
    <div class="grid"></div>
   </section>
+  <section class="section" id="cinema" data-category="Cinema">
+   <div class="section-head"><div class="section-title"><div class="section-icon">🎬</div><div><h2>Que tal um cineminha, Nara? ♡</h2><p class="section-sub">Sugestões de filmes para assistir com pipoca.</p></div></div><span class="section-count"></span></div>
+   <div class="movies-grid"></div>
+  </section>
  </div>
  <div class="end-note"><p>O melhor do passeio não é só o destino...</p><p class="sign">é a companhia. ♡</p></div>
 </main>
 <footer>Feito com carinho para Nara • Roteiro de Natal e região, Rio Grande do Norte</footer>
+<div class="music-player" role="region" aria-label="Player de música de fundo">
+ <button class="mp-btn" id="mpPrev" type="button" title="Música anterior" aria-label="Música anterior">⏮</button>
+ <button class="mp-btn mp-play" id="mpPlay" type="button" title="Tocar ou pausar" aria-label="Tocar ou pausar">▶</button>
+ <button class="mp-btn" id="mpNext" type="button" title="Próxima música" aria-label="Próxima música">⏭</button>
+ <div class="mp-info">
+  <span class="mp-title" id="mpTitle">Carregando...</span>
+  <span class="mp-artist" id="mpArtist">Nossa playlist ♡</span>
+ </div>
+ <audio id="bgAudio" preload="metadata"></audio>
+</div>
 <script>
 const locais=[
- {nome:"Praia de Cotovelo",categoria:"Praias",emoji:"🌊",descricao:"Conhecida pelas falésias imponentes e pelo mar geralmente tranquilo. Um convite para relaxar, conversar e apreciar a paisagem."},
- {nome:"Ponta Negra",categoria:"Praias",emoji:"🏝️",descricao:"Uma das praias urbanas mais conhecidas de Natal, com a movimentada orla e a vista marcante do Morro do Careca."},
- {nome:"Praia do Amor (Pipa)",categoria:"Praias",emoji:"💗",descricao:"Em Pipa, encanta pelo visual do alto das falésias e pela formação costeira que lembra um coração. Uma paisagem para guardar na memória."},
- {nome:"Cajueiro de Pirangi",categoria:"Pontos turísticos",emoji:"🌳",descricao:"Famoso por ser considerado o maior cajueiro do mundo, com uma copa enorme que ocupa uma área impressionante."},
- {nome:"Parque das Dunas",categoria:"Pontos turísticos",emoji:"🌿",descricao:"Uma grande reserva florestal urbana, ótima para caminhar, fazer trilhas e curtir um pouco de natureza."},
- {nome:"Forte dos Reis Magos",categoria:"Pontos turísticos",emoji:"🏰",descricao:"Fortaleza histórica em formato de estrela, situada na região do encontro do Rio Potengi com o oceano."},
- {nome:"Piacere Caffé",categoria:"Gastronomia",emoji:"☕",descricao:"Espaço de café ideal para saborear bebidas especiais e sobremesas finas. Uma boa ideia para uma pausa a dois."},
- {nome:"Arcos Cafeteria",categoria:"Gastronomia",emoji:"🥐",descricao:"Cafeteria aconchegante com opções variadas de lanches e cafés, perfeita para um encontro tranquilo."},
- {nome:"Chiquinho Sorveteria",categoria:"Gastronomia",emoji:"🍦",descricao:"Sorveteria conhecida pela variedade de sabores de sorvetes e milk-shakes. Uma parada doce para refrescar o passeio."},
- {nome:"Verão Mil Sorveteria",categoria:"Gastronomia",emoji:"🍨",descricao:"Opção popular de sorveteria na região para dar uma pausa e se refrescar nos dias ensolarados."},
- {nome:"Paulos Pizzaria",categoria:"Gastronomia",emoji:"🍕",descricao:"Pizzaria descrita no roteiro como bem frequentada e com ambiente agradável para refeições e bons papos."},
- {nome:"Condomínio Montreal",categoria:"Extras",emoji:"🏊",descricao:"Opção de lazer mencionada no roteiro, com piscina e quadras esportivas. É importante confirmar as regras de acesso."},
- {nome:"Natal Shopping",categoria:"Extras",emoji:"🛍️",descricao:"Um dos centros de compras, gastronomia e lazer de Natal. Boa alternativa para passear, comer ou assistir a um filme."},
- {nome:"Midway Mall",categoria:"Extras",emoji:"🎬",descricao:"Outro dos principais shoppings da cidade, com lojas, alimentação e opções de lazer."}
+ {
+    nome:"Praia de Cotovelo",
+    categoria:"Praias",
+    emoji:"🌊",
+    imagem: "imagensNS/Praia de Cotovelo/A3.jpg",
+    descricao:"Conhecida pelas falésias imponentes e pelo mar geralmente tranquilo. Um convite para relaxar, conversar e apreciar a paisagem."
+},
+ {
+    nome:"Ponta Negra",
+    categoria:"Praias",
+    emoji:"🏝️",
+    imagem: "imagensNS/Ponta Negra/B1.jpg",
+    descricao:"Uma das praias urbanas mais conhecidas de Natal, com a movimentada orla e a vista marcante do Morro do Careca."
+},
+ {
+    nome:"Praia do Amor (Pipa)",
+    categoria:"Praias",
+    emoji:"💗",
+    imagem: "imagensNS/Praia do Amor (Pipa)/C2.jpg",
+    descricao:"Em Pipa, encanta pelo visual do alto das falésias e pela formação costeira que lembra um coração. Uma paisagem para guardar na memória."
+},
+ {
+    nome:"Cajueiro de Pirangi",
+    categoria:"Pontos turísticos",
+    emoji:"🌳",
+    imagem: "imagensNS/Cajueiro de Pirangi/D1.jpg",
+    descricao:"Famoso por ser considerado o maior cajueiro do mundo, com uma copa enorme que ocupa uma área impressionante."
+},
+ {
+    nome:"Parque das Dunas",
+    categoria:"Pontos turísticos",
+    emoji:"🌿",
+    imagem: "imagensNS/Parque das Dunas/E2.jpg",
+    descricao:"Uma grande reserva florestal urbana, ótima para caminhar, fazer trilhas e curtir um pouco de natureza."
+},
+ {
+    nome:"Forte dos Reis Magos",
+    categoria:"Pontos turísticos",
+    emoji:"🏰",
+    imagem: "imagensNS/Forte dos Reis Magos/F1.jpg",
+    descricao:"Fortaleza histórica em formato de estrela, situada na região do encontro do Rio Potengi com o oceano."
+},
+ {
+    nome:"Piacere Caffé",
+    categoria:"Gastronomia",
+    emoji:"☕",
+    imagem: "imagensNS/Piacere Caffé/G2.jpg",
+    descricao:"Espaço de café ideal para saborear bebidas especiais e sobremesas finas. Uma boa ideia para uma pausa a dois."
+},
+ {
+    nome:"Arcos Cafeteria",
+    categoria:"Gastronomia",
+    emoji:"🥐",
+    imagem: "imagensNS/Arcos Cafeteria/H2.jpg",
+    descricao:"Cafeteria aconchegante com opções variadas de lanches e cafés, perfeita para um encontro tranquilo."
+},
+ {
+    nome:"Chiquinho Sorveteria",
+    categoria:"Gastronomia",
+    emoji:"🍦",
+    imagem: "imagensNS/Chiquinho Sorveteria/I2.png",
+    descricao:"Sorveteria conhecida pela variedade de sabores de sorvetes e milk-shakes. Uma parada doce para refrescar o passeio."
+},
+ {
+    nome:"Verão Mil Sorveteria",
+    categoria:"Gastronomia",
+    emoji:"🍨",
+    imagem: "imagensNS/Verão Mil Sorveteria/J1.jpg",
+    descricao:"Opção popular de sorveteria na região para dar uma pausa e se refrescar nos dias ensolarados."
+},
+ {
+    nome:"Paulos Pizzaria",
+    categoria:"Gastronomia",
+    emoji:"🍕",
+    imagem: "imagensNS/Paulos Pizzaria/J1.jpg",
+    descricao:"Pizzaria descrita no roteiro como bem frequentada e com ambiente agradável para refeições e bons papos."
+},
+ {
+    nome:"Condomínio Montreal",
+    categoria:"Extras",
+    emoji:"🏊",
+    imagem: "imagensNS/Condomínio Montreal/K1.jpg",
+    descricao:"Opção de lazer mencionada no roteiro, com piscina e quadras esportivas. É importante confirmar as regras de acesso."
+},
+ {
+    nome:"Natal Shopping",
+    categoria:"Extras",
+    emoji:"🛍️",
+    imagem: "imagensNS/Natal Shopping/L1.jpg",
+    descricao:"Um dos centros de compras, gastronomia e lazer de Natal. Boa alternativa para passear, comer ou assistir a um filme."
+},
+ {
+    nome:"Midway Mall",
+    categoria:"Extras",
+    emoji:"🎬",
+    emoji:"🛍️",
+    imagem: "imagensNS/Midway Mall/M1.jpg",
+    descricao:"Outro dos principais shoppings da cidade, com lojas, alimentação e opções de lazer."
+}
 ];
+
+const filmes=[
+ {
+  nome:"Beekeeper 2: Sem Perdão",
+  categoria:"Cinema",
+  lancamento:"14 de janeiro de 2027",
+  genero:"Ação e suspense",
+  elenco:"Jason Statham, Pom Klementieff",
+  sinopse:"Continuação do filme Beekeeper, trazendo novamente Jason Statham em uma história de vingança e confrontos. Agora um homem procurado, o ex-assassino Adam Clay continua sua vingança contra aqueles que o prejudicaram.",
+  poster:"imagensNS/Posteres/bee.jpg",
+  trailer: "https://youtu.be/x4SyDn_i5Hk?si=ErkswsfMuPAXyO-B",
+  cor:"linear-gradient(155deg,#f6d69a,#e39b4f 60%,#7a4224)"
+ },
+ {
+  nome:"Jumanji: Mundo Real",
+  categoria:"Cinema",
+  lancamento:"7 de janeiro de 2027",
+  genero:"Ação, aventura e comédia",
+  elenco:"Dwayne Johnson, Kevin Hart e Jack Black",
+  sinopse:"Nova aventura da franquia, com os perigos do jogo chegando ao mundo real.",
+  poster:"imagensNS/Posteres/jum.jpg",
+  trailer: "https://youtu.be/yelFl_tiejU?si=7OLM1u4fvAWGlWiL",
+  cor:"linear-gradient(155deg,#e9d9b8,#b99f72 58%,#5a4b38)"
+ },
+ {
+  nome:"Karōshi: Código de Honra",
+  categoria:"Cinema",
+  lancamento:"4 de fevereiro de 2027",
+  genero:"Ação e suspense",
+  elenco:"Teo Yoo, Isabel May e Takehiro Hira",
+  sinopse:"Em uma versão futurista de Manhattan onde grandes empresas controlam a vida dos funcionários, a trama mistura ação, honra e conflitos pessoais nos bastidores de uma organização.",
+  poster:"imagensNS/Posteres/ka.jpg",
+  trailer: "https://youtu.be/UnJLghVD65Q?si=SOnITeJ2ifym2t_4",
+  cor:"linear-gradient(155deg,#d6e2ea,#8ea4b5 60%,#3f4e5c)"
+ },
+ {
+  nome:"The Beast",
+  categoria:"Cinema",
+  lancamento:"11 de fevereiro de 2027",
+  genero:"Ação",
+  elenco:"Samuel L. Jackson, Joel Kinnaman e Guy Burnet",
+  sinopse:"Suspense de ação dirigido por Renny Harlin, acompanhando o presidente dos Estados Unidos e um agente do Serviço Secreto em meio a uma situação extrema.",
+  poster:"imagensNS/Posteres/be.jpg",
+  trailer: "https://youtu.be/5ckqV_uf8E0?si=SUvpEY_zwAboQNur",
+  cor:"linear-gradient(155deg,#e8c5b8,#b36a58 58%,#4c312c)"
+ },
+ {
+  nome:"O Senhor das Armas 2",
+  categoria:"Cinema",
+  lancamento:"11 de fevereiro de 2027",
+  genero:"Ação, crime e suspense",
+  elenco:"Nicolas Cage e Bill Skarsgård",
+  sinopse:"Yuri Orlov retorna e precisa enfrentar o próprio filho, que também entrou no mercado internacional de armas e começou a formar seu próprio exército de mercenários.",
+  poster:"imagensNS/Posteres/nic.jpg",
+  trailer: "https://youtu.be/wtPkZV6iPt4?si=iNsHNEK6zyFl6dYk",
+  cor:"linear-gradient(155deg,#d2dce6,#8598ad 58%,#384552)"
+ }
+];
+
 const STORAGE="naraRoteiroFavoritos";
 let favoritos=[];try{favoritos=JSON.parse(localStorage.getItem(STORAGE)||"[]")}catch(e){favoritos=[]}
 let apenasFavoritos=false;
 const busca=document.getElementById("search"),toggle=document.getElementById("favToggle");
 function salvar(){localStorage.setItem(STORAGE,JSON.stringify(favoritos))}
+
 function criarCard(p){
  const salvo=favoritos.includes(p.nome),card=document.createElement("article");card.className="card";
- const visual=document.createElement("div");visual.className="photo-placeholder";visual.innerHTML=`<span class="emoji" aria-hidden="true">${p.emoji}</span>`;
+ const visual = document.createElement("div");
+visual.className = "photo-placeholder";
+const fallback = `<span class="emoji" aria-hidden="true">${p.emoji}</span>`;
+
+if (p.imagem) {
+ visual.innerHTML = `<img src="${p.imagem}" alt="${p.nome}" loading="lazy" onerror="this.remove();this.parentElement.innerHTML=\`${fallback.replace(/"/g,'&quot;')}\`">`;
+} else {
+ visual.innerHTML = fallback;
+}
  const body=document.createElement("div");body.className="card-body";
  const cat=document.createElement("div");cat.className="card-category";cat.textContent=p.categoria;
  const title=document.createElement("h3");title.textContent=p.nome;
@@ -157,22 +374,108 @@ function criarCard(p){
  const map=document.createElement("a");map.className="map-link";map.target="_blank";map.rel="noopener";map.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.nome+" Rio Grande do Norte");map.textContent="Ver no mapa ↗";
  actions.append(fav,map);body.append(cat,title,desc,actions);card.append(visual,body);return card;
 }
+
+function criarCardFilme(f){
+ const salvo=favoritos.includes(f.nome),card=document.createElement("article");card.className="movie-card";
+ const poster=document.createElement("div");poster.className="movie-poster";
+ poster.style.background=f.cor;
+ const fallback=`<div class="poster-fallback"><span class="poster-icon" aria-hidden="true">🎞️</span><span class="poster-title" style="color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.35)">${f.nome}</span></div>`;
+ if(f.poster){
+  poster.innerHTML=`<img src="${f.poster}" alt="Pôster de ${f.nome}" loading="lazy" onerror="this.remove();this.parentElement.innerHTML=\`${fallback.replace(/"/g,'&quot;')}\`">`;
+ }else{
+  poster.innerHTML=fallback;
+ }
+ const body=document.createElement("div");body.className="card-body";
+ const date=document.createElement("span");date.className="movie-date";date.textContent="Estreia: "+f.lancamento;
+ const title=document.createElement("h3");title.textContent=f.nome;
+ const meta=document.createElement("p");meta.className="movie-meta";meta.innerHTML=`<strong>Gênero:</strong> ${f.genero}<br><strong>Elenco:</strong> ${f.elenco}`;
+ const desc=document.createElement("p");desc.className="desc";desc.textContent=f.sinopse;
+ const actions=document.createElement("div");actions.className="card-actions";
+ const fav=document.createElement("button");fav.className="favorite"+(salvo?" saved":"");fav.type="button";fav.setAttribute("aria-pressed",String(salvo));fav.textContent=salvo?"♥ Salvo":"♡ Quero ver";
+ fav.addEventListener("click",()=>{favoritos=salvo?favoritos.filter(n=>n!==f.nome):[...favoritos,f.nome];salvar();render()});
+ const searchLink=document.createElement("a");searchLink.className="map-link";searchLink.target="_blank";searchLink.rel="noopener";searchLink.href = f.trailer || ("https://www.google.com/search?q=" + encodeURIComponent(f.nome + " filme trailer"));searchLink.textContent="Ver trailer ↗";
+ actions.append(fav,searchLink);body.append(date,title,meta,desc,actions);card.append(poster,body);return card;
+}
+
 function render(){
  let total=0;
+ const termo=busca.value.toLocaleLowerCase("pt-BR");
  document.querySelectorAll(".section").forEach(sec=>{
-  const cat=sec.dataset.category,grid=sec.querySelector(".grid");grid.innerHTML="";
-  const lista=locais.filter(p=>p.categoria===cat&&(!apenasFavoritos||favoritos.includes(p.nome))&&(`${p.nome} ${p.descricao}`).toLocaleLowerCase("pt-BR").includes(busca.value.toLocaleLowerCase("pt-BR")));
-  sec.classList.toggle("hidden-section",lista.length===0);
-  sec.querySelector(".section-count").textContent=`${lista.length} ${lista.length===1?"lugar":"lugares"}`;
-  lista.forEach(p=>grid.appendChild(criarCard(p)));total+=lista.length;
+  const cat=sec.dataset.category;
+  if(cat==="Cinema"){
+   const grid=sec.querySelector(".movies-grid");grid.innerHTML="";
+   const lista=filmes.filter(f=>(!apenasFavoritos||favoritos.includes(f.nome))&&(`${f.nome} ${f.sinopse} ${f.elenco} ${f.genero}`).toLocaleLowerCase("pt-BR").includes(termo));
+   sec.classList.toggle("hidden-section",lista.length===0);
+   sec.querySelector(".section-count").textContent=`${lista.length} ${lista.length===1?"filme":"filmes"}`;
+   lista.forEach(f=>grid.appendChild(criarCardFilme(f)));total+=lista.length;
+  }else{
+   const grid=sec.querySelector(".grid");grid.innerHTML="";
+   const lista=locais.filter(p=>p.categoria===cat&&(!apenasFavoritos||favoritos.includes(p.nome))&&(`${p.nome} ${p.descricao}`).toLocaleLowerCase("pt-BR").includes(termo));
+   sec.classList.toggle("hidden-section",lista.length===0);
+   sec.querySelector(".section-count").textContent=`${lista.length} ${lista.length===1?"lugar":"lugares"}`;
+   lista.forEach(p=>grid.appendChild(criarCard(p)));total+=lista.length;
+  }
  });
  document.getElementById("favCount").textContent=favoritos.length;
- if(total===0){const empty=document.createElement("div");empty.className="no-results";empty.textContent=apenasFavoritos?"Ainda não há favoritos por aqui. Escolha um lugar e toque em ♡ Favoritar!":"Não encontrei esse lugar. Tente outra busca.";document.getElementById("sections").appendChild(empty)}
- else{document.querySelector(".no-results")?.remove()}
+ if(total===0){
+  document.querySelector(".no-results")?.remove();
+  const empty=document.createElement("div");empty.className="no-results";
+  empty.textContent=apenasFavoritos?"Ainda não há favoritos por aqui. Escolha um lugar ou filme e toque em ♡ Favoritar!":"Não encontrei esse lugar ou filme. Tente outra busca.";
+  document.getElementById("sections").appendChild(empty);
+ }else{document.querySelector(".no-results")?.remove()}
 }
 busca.addEventListener("input",render);
 toggle.addEventListener("click",()=>{apenasFavoritos=!apenasFavoritos;toggle.classList.toggle("active",apenasFavoritos);toggle.setAttribute("aria-pressed",String(apenasFavoritos));toggle.innerHTML=apenasFavoritos?`← Voltar ao roteiro`:`♡ Favoritos <span id="favCount">${favoritos.length}</span>`;render()});
 render();
+
+const playlist = [
+ { titulo: "Seize the Day", artista: "A7X", arquivo: "imagensNS/Musicas/Seize the Day.mp3" },
+ { titulo: "So Far Away", artista: "A7X", arquivo: "imagensNS/Musicas/So Far Away.mp3" },
+ { titulo: "Dear God", artista: "A7X", arquivo: "imagensNS/Musicas/Dear God.mp3" }
+];
+
+let faixaAtual = 0;
+const audio = document.getElementById("bgAudio");
+const mpPlay = document.getElementById("mpPlay");
+const mpPrev = document.getElementById("mpPrev");
+const mpNext = document.getElementById("mpNext");
+const mpTitle = document.getElementById("mpTitle");
+const mpArtist = document.getElementById("mpArtist");
+
+audio.volume = 0.10; // Volume suave (35%)
+
+function carregarFaixa(indice, tocarAgora = false) {
+ faixaAtual = (indice + playlist.length) % playlist.length;
+ const musica = playlist[faixaAtual];
+ audio.src = musica.arquivo;
+ mpTitle.textContent = musica.titulo;
+ mpArtist.textContent = musica.artista;
+ if (tocarAgora) {
+  audio.play().then(() => {
+   mpPlay.textContent = "⏸";
+  }).catch(() => {
+   mpPlay.textContent = "▶";
+  });
+ }
+}
+
+mpPlay.addEventListener("click", () => {
+ if (audio.paused) {
+  audio.play().then(() => { mpPlay.textContent = "⏸"; }).catch(() => {});
+ } else {
+  audio.pause();
+  mpPlay.textContent = "▶";
+ }
+});
+
+mpNext.addEventListener("click", () => carregarFaixa(faixaAtual + 1, true));
+mpPrev.addEventListener("click", () => carregarFaixa(faixaAtual - 1, true));
+
+// Quando uma música acabar, passa para a próxima automaticamente
+audio.addEventListener("ended", () => carregarFaixa(faixaAtual + 1, true));
+
+carregarFaixa(0, false);
+
 </script>
 </body>
 </html>
